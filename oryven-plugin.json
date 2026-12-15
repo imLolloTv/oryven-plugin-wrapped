@@ -1,0 +1,42 @@
+{
+  "id": "oryven-plugin-wrapped",
+  "name": "Oryven Wrapped",
+  "description": "Generate shareable year-in-review Wrapped poster cards (SVG & PNG) from your Oryven watch statistics, hours watched, top genres, and streaks.",
+  "version": "1.0.0",
+  "author": {
+    "name": "imLolloTv",
+    "url": "https://github.com/imLolloTv/oryven-plugin-wrapped"
+  },
+  "oryvenVersion": {
+    "min": "0.1.0"
+  },
+  "sdkVersion": "0.1.0",
+  "permissions": [
+    "activity.read",
+    "library.read",
+    "ui.register"
+  ],
+  "configSchema": [
+    {
+      "key": "defaultAccent",
+      "label": "Default Card Accent",
+      "description": "Default accent palette for generated Wrapped cards.",
+      "type": "select",
+      "options": ["cobalt", "emerald", "amber", "crimson"],
+      "required": false
+    }
+  ],
+  "events": [],
+  "jobs": [],
+  "uiExtensions": [
+    {
+      "id": "oryven-wrapped-studio",
+      "point": "navigation.item",
+      "title": "Wrapped",
+      "description": "Generate and export your annual Oryven Wrapped poster card in SVG or PNG.",
+      "entryPath": "ui/index.html"
+    }
+  ],
+  "clientScripts": [],
+  "dependencies": []
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oryven Wrapped — Plugin</title>
+    <link rel="stylesheet" href="/api/v1/plugins/theme.css" />
+    <style>
+      .wrap { max-width: 960px; margin: 0 auto; padding: 20px; display: grid; gap: 20px; grid-template-columns: minmax(260px, 320px) 1fr; align-items: start; }
+      @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+      .card { background: var(--oy-surface, #18181b); border: 1px solid var(--oy-border, rgba(244,244,245,0.09)); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+      .title { font-size: 16px; font-weight: 600; margin: 0; color: var(--oy-ink, #f4f4f5); }
+      .desc { font-size: 13px; color: var(--oy-ink-secondary, #a1a1aa); margin: 0; }
+      label { font-size: 12.5px; font-weight: 500; color: var(--oy-ink, #f4f4f5); display: block; margin-bottom: 6px; }
+      select {
+        width: 100%; padding: 9px 12px; border-radius: 8px;
+        border: 1px solid var(--oy-border-strong, rgba(244,244,245,0.16));
+        background: var(--oy-canvas-subtle, #141417); color: var(--oy-ink, #f4f4f5); font: inherit; font-size: 13px;
+      }
+      button { cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600; width: 100%; }
+      .btn-primary { background: var(--oy-accent, #3b82f6); color: #fff; }
+      .btn-secondary { background: var(--oy-surface-elevated, #222226); color: var(--oy-ink, #f4f4f5); border-color: var(--oy-border-strong, rgba(244,244,245,0.16)); }
+      .preview-box { display: flex; justify-content: center; background: var(--oy-canvas-subtle, #141417); border: 1px solid var(--oy-border, rgba(244,244,245,0.08)); border-radius: 16px; padding: 16px; }
+      .preview-box svg { width: 100%; max-width: 420px; height: auto; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1 class="title">Oryven Wrapped</h1>
+        <p class="desc">Generate a shareable year-in-review poster card from your Oryven statistics.</p>
+
+        <div>
+          <label for="range">Time Range</label>
+          <select id="range">
+            <option value="365d" selected>Last 365 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="30d">Last 30 days</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="accent">Accent Palette</label>
+          <select id="accent">
+            <option value="cobalt" selected>Cobalt Blue</option>
+            <option value="emerald">Emerald</option>
+            <option value="amber">Cinema Gold</option>
+            <option value="crimson">Crimson</option>
+          </select>
+        </div>
+
+        <button id="downloadPng" class="btn-primary" type="button">Download PNG Poster</button>
+        <button id="downloadSvg" class="btn-secondary" type="button">Download SVG Vector</button>
+        <div id="status" class="desc"></div>
+      </div>
+
+      <div class="preview-box" id="preview">Loading your Oryven statistics…</div>
+    </div>
+
+    <script>
+      const ACCENTS = { cobalt: "#3b82f6", emerald: "#34d399", amber: "#f59e0b", crimson: "#ef4444" };
+      const previewEl = document.getElementById("preview");
+      const rangeEl = document.getElementById("range");
+      const accentEl = document.getElementById("accent");
+      const statusEl = document.getElementById("status");
+      let currentSvg = "";
+      let state = { username: "viewer", year: new Date().getFullYear(), totalMinutes: 0, moviesWatched: 0, episodesWatched: 0, longestStreakDays: 0, averageRating: null, topGenres: [] };
+
+      function esc(v) {
+        return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function buildSvg() {
+        const accent = ACCENTS[accentEl.value] || ACCENTS.cobalt;
+        const hours = Math.round(Math.max(0, state.totalMinutes) / 60) + "h";
+        const genres = (state.topGenres || []).slice(0, 4).join(" · ") || "Cinema & TV";
+        const rating = state.averageRating !== null ? Number(state.averageRating).toFixed(1) + " / 10" : "—";
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs><radialGradient id="glow" cx="50%" cy="15%" r="65%"><stop offset="0%" stop-color="${accent}" stop-opacity="0.32"/><stop offset="100%" stop-color="#0e0e10" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1350" rx="48" fill="#0e0e10"/>
+  <rect width="1080" height="1350" rx="48" fill="url(#glow)"/>
+  <text x="84" y="130" fill="${accent}" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="4">ORYVEN WRAPPED ${state.year}</text>
+  <text x="84" y="210" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="68" font-weight="800">@${esc(state.username)}</text>
+  <text x="84" y="275" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="30">Your year in movies, TV shows &amp; anime</text>
+  <rect x="84" y="340" width="912" height="230" rx="28" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
+  <text x="132" y="415" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600">TOTAL WATCH TIME</text>
+  <text x="132" y="520" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="104" font-weight="800">${esc(hours)}</text>
+  <rect x="84" y="605" width="440" height="210" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
+  <text x="128" y="675" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="600">MOVIES WATCHED</text>
+  <text x="128" y="768" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="76" font-weight="800">${state.moviesWatched}</text>
+  <rect x="556" y="605" width="440" height="210" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
+  <text x="600" y="675" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="600">EPISODES WATCHED</text>
+  <text x="600" y="768" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="76" font-weight="800">${state.episodesWatched}</text>
+  <rect x="84" y="850" width="440" height="190" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
+  <text x="128" y="916" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="600">LONGEST STREAK</text>
+  <text x="128" y="998" fill="${accent}" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800">${state.longestStreakDays}d</text>
+  <rect x="556" y="850" width="440" height="190" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
+  <text x="600" y="916" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="600">AVERAGE RATING</text>
+  <text x="600" y="998" fill="#fcd34d" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800">${esc(rating)}</text>
+  <rect x="84" y="1075" width="912" height="135" rx="24" fill="#141417" stroke="rgba(244,244,245,0.1)" stroke-width="2"/>
+  <text x="128" y="1132" fill="#8e8e98" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600">TOP GENRES</text>
+  <text x="128" y="1182" fill="#f4f4f5" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700">${esc(genres)}</text>
+  <text x="84" y="1290" fill="#8e8e98" font-family="Inter, system-ui, sans-serif" font-size="24">Generated with Oryven · Self-hosted media tracking</text>
+</svg>`;
+      }
+
+      function render() {
+        currentSvg = buildSvg();
+        previewEl.innerHTML = currentSvg;
+      }
+
+      async function loadStats() {
+        try {
+          const [meRes, statsRes] = await Promise.all([
+            fetch("/api/v1/auth/me", { credentials: "include" }),
+            fetch("/api/v1/statistics?range=" + encodeURIComponent(rangeEl.value), { credentials: "include" }),
+          ]);
+          const me = meRes.ok ? await meRes.json() : null;
+          const stats = statsRes.ok ? await statsRes.json() : null;
+          state = {
+            username: me?.user?.username || "viewer",
+            year: new Date().getFullYear(),
+            totalMinutes: stats?.summary?.totalWatchTimeMinutes ?? stats?.totalWatchTimeMinutes ?? 0,
+            moviesWatched: stats?.summary?.moviesWatched ?? stats?.moviesWatched ?? 0,
+            episodesWatched: stats?.summary?.episodesWatched ?? stats?.episodesWatched ?? 0,
+            longestStreakDays: stats?.streaks?.longestDays ?? stats?.longestStreakDays ?? 0,
+            averageRating: stats?.summary?.averageRating ?? stats?.averageRating ?? null,
+            topGenres: (stats?.topGenres || []).map((g) => (typeof g === "string" ? g : g.genre || g.name)).filter(Boolean),
+          };
+          render();
+        } catch {
+          render();
+        }
+      }
+
+      document.getElementById("downloadSvg").addEventListener("click", () => {
+        const blob = new Blob([currentSvg], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `oryven-wrapped-${state.year}.svg`;
+        a.click();
+        URL.revokeObjectURL(url);
+        statusEl.textContent = "SVG downloaded!";
+      });
+
+      document.getElementById("downloadPng").addEventListener("click", () => {
+        const img = new Image();
+        const svgBlob = new Blob([currentSvg], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1350;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((pngBlob) => {
+            if (!pngBlob) return;
+            const pngUrl = URL.createObjectURL(pngBlob);
+            const a = document.createElement("a");
+            a.href = pngUrl;
+            a.download = `oryven-wrapped-${state.year}.png`;
+            a.click();
+            URL.revokeObjectURL(pngUrl);
+            statusEl.textContent = "PNG poster downloaded!";
+          }, "image/png");
+        };
+        img.src = url;
+      });
+
+      rangeEl.addEventListener("change", loadStats);
+      accentEl.addEventListener("change", render);
+      loadStats();
+    </script>
+  </body>
+</html>
