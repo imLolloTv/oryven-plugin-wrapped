@@ -2,7 +2,7 @@
   "id": "oryven-plugin-wrapped",
   "name": "Oryven Wrapped",
   "description": "Generate shareable year-in-review Wrapped poster cards (SVG & PNG) from your Oryven watch statistics, hours watched, top genres, and streaks.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "imLolloTv",
     "url": "https://github.com/imLolloTv/oryven-plugin-wrapped"
@@ -40,3 +40,4 @@
   "clientScripts": [],
   "dependencies": []
 }
+
