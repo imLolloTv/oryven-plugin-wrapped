@@ -122,12 +122,34 @@
           state = {
             username: me?.user?.username || "viewer",
             year: new Date().getFullYear(),
-            totalMinutes: stats?.summary?.totalWatchTimeMinutes ?? stats?.totalWatchTimeMinutes ?? 0,
-            moviesWatched: stats?.summary?.moviesWatched ?? stats?.moviesWatched ?? 0,
-            episodesWatched: stats?.summary?.episodesWatched ?? stats?.episodesWatched ?? 0,
-            longestStreakDays: stats?.streaks?.longestDays ?? stats?.longestStreakDays ?? 0,
-            averageRating: stats?.summary?.averageRating ?? stats?.averageRating ?? null,
-            topGenres: (stats?.topGenres || []).map((g) => (typeof g === "string" ? g : g.genre || g.name)).filter(Boolean),
+            totalMinutes:
+              stats?.watchTime?.totalMinutes ??
+              stats?.summary?.totalWatchTimeMinutes ??
+              stats?.totalWatchTimeMinutes ??
+              0,
+            moviesWatched:
+              stats?.counts?.movieWatches ??
+              stats?.summary?.moviesWatched ??
+              stats?.moviesWatched ??
+              0,
+            episodesWatched:
+              stats?.counts?.episodeWatches ??
+              stats?.summary?.episodesWatched ??
+              stats?.episodesWatched ??
+              0,
+            longestStreakDays:
+              stats?.streaks?.longestStreakDays ??
+              stats?.streaks?.longestDays ??
+              stats?.longestStreakDays ??
+              0,
+            averageRating:
+              stats?.counts?.averageRating ??
+              stats?.summary?.averageRating ??
+              stats?.averageRating ??
+              null,
+            topGenres: (stats?.topGenres || [])
+              .map((g) => (typeof g === "string" ? g : g.genre || g.name))
+              .filter(Boolean),
           };
           render();
         } catch {
