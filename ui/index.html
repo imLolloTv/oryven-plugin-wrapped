@@ -4,53 +4,145 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Oryven Wrapped — Plugin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/api/v1/plugins/theme.css" />
     <style>
-      .wrap { max-width: 960px; margin: 0 auto; padding: 20px; display: grid; gap: 20px; grid-template-columns: minmax(260px, 320px) 1fr; align-items: start; }
-      @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
-      .card { background: var(--oy-surface, #18181b); border: 1px solid var(--oy-border, rgba(244,244,245,0.09)); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-      .title { font-size: 16px; font-weight: 600; margin: 0; color: var(--oy-ink, #f4f4f5); }
-      .desc { font-size: 13px; color: var(--oy-ink-secondary, #a1a1aa); margin: 0; }
-      label { font-size: 12.5px; font-weight: 500; color: var(--oy-ink, #f4f4f5); display: block; margin-bottom: 6px; }
-      select {
-        width: 100%; padding: 9px 12px; border-radius: 8px;
-        border: 1px solid var(--oy-border-strong, rgba(244,244,245,0.16));
-        background: var(--oy-canvas-subtle, #141417); color: var(--oy-ink, #f4f4f5); font: inherit; font-size: 13px;
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 12px 4px 28px;
+        display: grid;
+        gap: 20px;
+        grid-template-columns: minmax(260px, 320px) 1fr;
+        align-items: start;
       }
-      button { cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600; width: 100%; }
-      .btn-primary { background: var(--oy-accent, #3b82f6); color: #fff; }
-      .btn-secondary { background: var(--oy-surface-elevated, #222226); color: var(--oy-ink, #f4f4f5); border-color: var(--oy-border-strong, rgba(244,244,245,0.16)); }
-      .preview-box { display: flex; justify-content: center; background: var(--oy-canvas-subtle, #141417); border: 1px solid var(--oy-border, rgba(244,244,245,0.08)); border-radius: 16px; padding: 16px; }
-      .preview-box svg { width: 100%; max-width: 420px; height: auto; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+      @media (max-width: 760px) {
+        .wrap {
+          grid-template-columns: 1fr;
+          padding: 8px 2px 32px;
+        }
+      }
+      .card {
+        background: var(--oy-surface, #191714);
+        border: 1px solid var(--oy-border, rgba(242, 237, 228, 0.09));
+        border-radius: 14px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .title {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 26px;
+        font-weight: 400;
+        line-height: 1.05;
+        margin: 0;
+        color: var(--oy-ink, #f2ede4);
+      }
+      .desc {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--oy-ink-secondary, #a8a093);
+        margin: 0;
+      }
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--oy-ink-secondary, #a8a093);
+        display: block;
+        margin-bottom: 6px;
+      }
+      select {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--oy-border-strong, rgba(242, 237, 228, 0.16));
+        background: var(--oy-canvas-subtle, #131210);
+        color: var(--oy-ink, #f2ede4);
+        font: inherit;
+        font-size: 13px;
+      }
+      button {
+        cursor: pointer;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        padding: 10px 14px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        width: 100%;
+        transition: background-color 140ms ease, border-color 140ms ease;
+      }
+      .btn-primary {
+        background: var(--oy-accent, #e5a00d);
+        color: var(--oy-accent-ink, #0b0a09);
+      }
+      .btn-primary:hover {
+        background: var(--oy-accent-hover, #f2b632);
+      }
+      .btn-secondary {
+        background: var(--oy-surface-elevated, #22201c);
+        color: var(--oy-ink, #f2ede4);
+        border-color: var(--oy-border-strong, rgba(242, 237, 228, 0.16));
+      }
+      .btn-secondary:hover {
+        background: var(--oy-surface-hover, #2a2722);
+      }
+      .preview-box {
+        display: flex;
+        justify-content: center;
+        background: var(--oy-canvas-subtle, #131210);
+        border: 1px solid var(--oy-border, rgba(242, 237, 228, 0.09));
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .preview-box svg {
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        border-radius: 14px;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <div class="card">
-        <h1 class="title">Oryven Wrapped</h1>
-        <p class="desc">Generate a shareable year-in-review poster card from your Oryven statistics.</p>
+        <h1 class="title" data-i18n="title">Oryven Wrapped</h1>
+        <p class="desc" data-i18n="desc">
+          Generate a shareable year-in-review poster card from your Oryven statistics.
+        </p>
 
         <div>
-          <label for="range">Time Range</label>
+          <label for="range" data-i18n="rangeLabel">Time Range</label>
           <select id="range">
-            <option value="365d" selected>Last 365 days</option>
-            <option value="90d">Last 90 days</option>
-            <option value="30d">Last 30 days</option>
+            <option value="365d" selected data-i18n="range365">Last 365 days</option>
+            <option value="90d" data-i18n="range90">Last 90 days</option>
+            <option value="30d" data-i18n="range30">Last 30 days</option>
           </select>
         </div>
 
         <div>
-          <label for="accent">Accent Palette</label>
+          <label for="accent" data-i18n="accentLabel">Accent Palette</label>
           <select id="accent">
-            <option value="cobalt" selected>Cobalt Blue</option>
-            <option value="emerald">Emerald</option>
-            <option value="amber">Cinema Gold</option>
-            <option value="crimson">Crimson</option>
+            <option value="amber" selected data-i18n="paletteAmber">35mm Amber</option>
+            <option value="sage" data-i18n="paletteSage">Phosphor Sage</option>
+            <option value="vermilion" data-i18n="paletteVermilion">Tally Vermilion</option>
+            <option value="cobalt" data-i18n="paletteCobalt">Cobalt Blue</option>
           </select>
         </div>
 
-        <button id="downloadPng" class="btn-primary" type="button">Download PNG Poster</button>
-        <button id="downloadSvg" class="btn-secondary" type="button">Download SVG Vector</button>
+        <button id="downloadPng" class="btn-primary" type="button" data-i18n="downloadPng">
+          Download PNG Poster
+        </button>
+        <button id="downloadSvg" class="btn-secondary" type="button" data-i18n="downloadSvg">
+          Download SVG Vector
+        </button>
         <div id="status" class="desc"></div>
       </div>
 
@@ -58,52 +150,320 @@
     </div>
 
     <script>
-      const ACCENTS = { cobalt: "#3b82f6", emerald: "#34d399", amber: "#f59e0b", crimson: "#ef4444" };
+      const LOCALE = new URLSearchParams(location.search).get("locale") === "it" ? "it" : "en";
+      document.documentElement.lang = LOCALE;
+
+      const I18N = {
+        en: {
+          title: "Oryven Wrapped",
+          desc: "Generate a shareable year-in-review poster card from your Oryven statistics.",
+          rangeLabel: "Time Range",
+          range365: "Last 365 days",
+          range90: "Last 90 days",
+          range30: "Last 30 days",
+          accentLabel: "Accent Palette",
+          paletteAmber: "35mm Amber",
+          paletteSage: "Phosphor Sage",
+          paletteVermilion: "Tally Vermilion",
+          paletteCobalt: "Cobalt Blue",
+          downloadPng: "Download PNG Poster",
+          downloadSvg: "Download SVG Vector",
+          loading: "Loading your Oryven statistics…",
+          svgDone: "SVG downloaded.",
+          pngDone: "PNG poster downloaded.",
+          posterSubtitle: "Your year in movies, TV shows & anime",
+          totalWatchTime: "TOTAL WATCH TIME",
+          moviesWatched: "MOVIES WATCHED",
+          episodesWatched: "EPISODES WATCHED",
+          longestStreak: "LONGEST STREAK",
+          averageRating: "AVERAGE RATING",
+          topGenres: "TOP GENRES",
+          defaultGenres: "Cinema & Series",
+          daySuffix: "d",
+          footer: "Generated with Oryven · Self-hosted media archive",
+        },
+        it: {
+          title: "Oryven Wrapped",
+          desc: "Genera un poster condivisibile del tuo anno di visione da Oryven.",
+          rangeLabel: "Periodo",
+          range365: "Ultimi 365 giorni",
+          range90: "Ultimi 90 giorni",
+          range30: "Ultimi 30 giorni",
+          accentLabel: "Palette",
+          paletteAmber: "Ambra 35mm",
+          paletteSage: "Verde salvia",
+          paletteVermilion: "Vermiglio",
+          paletteCobalt: "Blu cobalto",
+          downloadPng: "Scarica poster PNG",
+          downloadSvg: "Scarica SVG",
+          loading: "Caricamento statistiche Oryven…",
+          svgDone: "SVG scaricato.",
+          pngDone: "Poster PNG scaricato.",
+          posterSubtitle: "Il tuo anno tra film, serie TV e anime",
+          totalWatchTime: "TEMPO DI VISIONE",
+          moviesWatched: "FILM VISTI",
+          episodesWatched: "EPISODI VISTI",
+          longestStreak: "STREAK PIÙ LUNGA",
+          averageRating: "VOTO MEDIO",
+          topGenres: "GENERI PREFERITI",
+          defaultGenres: "Cinema e Serie",
+          daySuffix: "g",
+          footer: "Generato con Oryven · Archivio media self-hosted",
+        },
+      };
+
+      const T = I18N[LOCALE];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key && T[key]) el.textContent = T[key];
+      });
+
+      const ACCENTS = {
+        amber: "#e5a00d",
+        sage: "#5fb384",
+        vermilion: "#dc4a38",
+        cobalt: "#60a5fa",
+      };
+
       const previewEl = document.getElementById("preview");
       const rangeEl = document.getElementById("range");
       const accentEl = document.getElementById("accent");
       const statusEl = document.getElementById("status");
+      previewEl.textContent = T.loading;
+
       let currentSvg = "";
-      let state = { username: "viewer", year: new Date().getFullYear(), totalMinutes: 0, moviesWatched: 0, episodesWatched: 0, longestStreakDays: 0, averageRating: null, topGenres: [] };
+      let state = {
+        username: "viewer",
+        year: new Date().getFullYear(),
+        totalMinutes: 0,
+        moviesWatched: 0,
+        episodesWatched: 0,
+        longestStreakDays: 0,
+        averageRating: null,
+        topGenres: [],
+      };
 
       function esc(v) {
-        return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        return String(v || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
-      const FONT=()=>getComputedStyle(document.body).fontFamily.replace(/"/g,"'");
+      function getRangeLabel() {
+        const opt = rangeEl.options[rangeEl.selectedIndex];
+        return opt ? opt.textContent.trim().toUpperCase() : "";
+      }
+
       function buildSvg() {
-        const FONT_=FONT();
-        const accent = ACCENTS[accentEl.value] || ACCENTS.cobalt;
-        const hours = Math.round(Math.max(0, state.totalMinutes) / 60) + "h";
-        const genres = (state.topGenres || []).slice(0, 4).join(" · ") || "Cinema & TV";
-        const rating = state.averageRating !== null ? Number(state.averageRating).toFixed(1) + " / 10" : "—";
+        const accent = ACCENTS[accentEl.value] || ACCENTS.amber;
+        const hoursNum = Math.round(Math.max(0, state.totalMinutes) / 60);
+        const genres = (state.topGenres || []).slice(0, 4).join(" · ") || T.defaultGenres;
+        const rating =
+          state.averageRating !== null ? Number(state.averageRating).toFixed(1) + " / 10" : "—";
+        const rangeLabel = getRangeLabel();
+        const headerMeta = rangeLabel
+          ? `ORYVEN WRAPPED ${state.year} · ${rangeLabel}`
+          : `ORYVEN WRAPPED ${state.year}`;
+
+        const displayFont = "'Instrument Serif', Georgia, 'Times New Roman', serif";
+        const sansFont = "'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif";
+        const monoFont = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+
         return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
-  <defs><radialGradient id="glow" cx="50%" cy="15%" r="65%"><stop offset="0%" stop-color="${accent}" stop-opacity="0.32"/><stop offset="100%" stop-color="#0e0e10" stop-opacity="0"/></radialGradient></defs>
-  <rect width="1080" height="1350" rx="48" fill="#0e0e10"/>
-  <rect width="1080" height="1350" rx="48" fill="url(#glow)"/>
-  <text x="84" y="130" fill="${accent}" font-family="${FONT_}" font-size="28" font-weight="700" letter-spacing="4">ORYVEN WRAPPED ${state.year}</text>
-  <text x="84" y="210" fill="#f4f4f5" font-family="${FONT_}" font-size="68" font-weight="800">@${esc(state.username)}</text>
-  <text x="84" y="275" fill="#a1a1aa" font-family="${FONT_}" font-size="30">Your year in movies, TV shows &amp; anime</text>
-  <rect x="84" y="340" width="912" height="230" rx="28" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
-  <text x="132" y="415" fill="#a1a1aa" font-family="${FONT_}" font-size="26" font-weight="600">TOTAL WATCH TIME</text>
-  <text x="132" y="520" fill="#f4f4f5" font-family="${FONT_}" font-size="104" font-weight="800">${esc(hours)}</text>
-  <rect x="84" y="605" width="440" height="210" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
-  <text x="128" y="675" fill="#a1a1aa" font-family="${FONT_}" font-size="24" font-weight="600">MOVIES WATCHED</text>
-  <text x="128" y="768" fill="#f4f4f5" font-family="${FONT_}" font-size="76" font-weight="800">${state.moviesWatched}</text>
-  <rect x="556" y="605" width="440" height="210" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
-  <text x="600" y="675" fill="#a1a1aa" font-family="${FONT_}" font-size="24" font-weight="600">EPISODES WATCHED</text>
-  <text x="600" y="768" fill="#f4f4f5" font-family="${FONT_}" font-size="76" font-weight="800">${state.episodesWatched}</text>
-  <rect x="84" y="850" width="440" height="190" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
-  <text x="128" y="916" fill="#a1a1aa" font-family="${FONT_}" font-size="24" font-weight="600">LONGEST STREAK</text>
-  <text x="128" y="998" fill="${accent}" font-family="${FONT_}" font-size="64" font-weight="800">${state.longestStreakDays}d</text>
-  <rect x="556" y="850" width="440" height="190" rx="24" fill="#18181b" stroke="rgba(244,244,245,0.12)" stroke-width="2"/>
-  <text x="600" y="916" fill="#a1a1aa" font-family="${FONT_}" font-size="24" font-weight="600">AVERAGE RATING</text>
-  <text x="600" y="998" fill="#fcd34d" font-family="${FONT_}" font-size="64" font-weight="800">${esc(rating)}</text>
-  <rect x="84" y="1075" width="912" height="135" rx="24" fill="#141417" stroke="rgba(244,244,245,0.1)" stroke-width="2"/>
-  <text x="128" y="1132" fill="#8e8e98" font-family="${FONT_}" font-size="22" font-weight="600">TOP GENRES</text>
-  <text x="128" y="1182" fill="#f4f4f5" font-family="${FONT_}" font-size="32" font-weight="700">${esc(genres)}</text>
-  <text x="84" y="1290" fill="#8e8e98" font-family="${FONT_}" font-size="24">Generated with Oryven · Self-hosted media tracking</text>
+  <rect width="1080" height="1350" rx="44" fill="#0b0a09"/>
+  <rect x="28" y="28" width="1024" height="1294" rx="28" fill="none" stroke="#f2ede4" stroke-opacity="0.12" stroke-width="2"/>
+  <g transform="translate(918, 76)">
+    <rect width="78" height="78" rx="18" fill="#131210" stroke="#f2ede4" stroke-opacity="0.14" stroke-width="2"/>
+    <circle cx="39" cy="39" r="21" fill="none" stroke="${accent}" stroke-width="4.2"/>
+    <ellipse cx="39" cy="39" rx="28" ry="10" transform="rotate(-24 39 39)" fill="none" stroke="#f2ede4" stroke-opacity="0.72" stroke-width="2.4"/>
+    <circle cx="39" cy="39" r="6" fill="${accent}"/>
+  </g>
+  <text x="84" y="114" fill="${accent}" font-family="${monoFont}" font-size="22" font-weight="600" letter-spacing="3">${esc(headerMeta)}</text>
+  <text x="84" y="218" fill="#f2ede4" font-family="${displayFont}" font-size="96" font-weight="400">@${esc(state.username)}</text>
+  <text x="84" y="274" fill="#a8a093" font-family="${sansFont}" font-size="28" font-weight="400">${esc(T.posterSubtitle)}</text>
+  <line x1="84" y1="324" x2="996" y2="324" stroke="#f2ede4" stroke-opacity="0.12" stroke-width="1.5"/>
+  <text x="84" y="390" fill="#787166" font-family="${monoFont}" font-size="21" font-weight="600" letter-spacing="2.5">${esc(T.totalWatchTime)}</text>
+  <text x="84" y="534" fill="#f2ede4" font-family="${displayFont}" font-size="168" font-weight="400">${hoursNum}<tspan fill="${accent}" font-style="italic" font-size="112">h</tspan></text>
+  <line x1="84" y1="596" x2="996" y2="596" stroke="#f2ede4" stroke-opacity="0.12" stroke-width="1.5"/>
+  <line x1="540" y1="596" x2="540" y2="1020" stroke="#f2ede4" stroke-opacity="0.1" stroke-width="1.5"/>
+  <line x1="84" y1="808" x2="996" y2="808" stroke="#f2ede4" stroke-opacity="0.1" stroke-width="1.5"/>
+  <line x1="84" y1="1020" x2="996" y2="1020" stroke="#f2ede4" stroke-opacity="0.12" stroke-width="1.5"/>
+  <text x="84" y="654" fill="#787166" font-family="${monoFont}" font-size="20" font-weight="600" letter-spacing="2">${esc(T.moviesWatched)}</text>
+  <text x="84" y="758" fill="#f2ede4" font-family="${displayFont}" font-size="94" font-weight="400">${state.moviesWatched}</text>
+  <text x="580" y="654" fill="#787166" font-family="${monoFont}" font-size="20" font-weight="600" letter-spacing="2">${esc(T.episodesWatched)}</text>
+  <text x="580" y="758" fill="#f2ede4" font-family="${displayFont}" font-size="94" font-weight="400">${state.episodesWatched}</text>
+  <text x="84" y="866" fill="#787166" font-family="${monoFont}" font-size="20" font-weight="600" letter-spacing="2">${esc(T.longestStreak)}</text>
+  <text x="84" y="970" fill="${accent}" font-family="${displayFont}" font-size="92" font-weight="400">${state.longestStreakDays}${esc(T.daySuffix)}</text>
+  <text x="580" y="866" fill="#787166" font-family="${monoFont}" font-size="20" font-weight="600" letter-spacing="2">${esc(T.averageRating)}</text>
+  <text x="580" y="970" fill="#f2ede4" font-family="${displayFont}" font-size="88" font-weight="400">${esc(rating)}</text>
+  <rect x="84" y="1064" width="912" height="126" rx="18" fill="#131210" stroke="#f2ede4" stroke-opacity="0.1" stroke-width="1.5"/>
+  <text x="122" y="1112" fill="#787166" font-family="${monoFont}" font-size="19" font-weight="600" letter-spacing="2">${esc(T.topGenres)}</text>
+  <text x="122" y="1162" fill="#f2ede4" font-family="${sansFont}" font-size="30" font-weight="600">${esc(genres)}</text>
+  <text x="84" y="1266" fill="#787166" font-family="${monoFont}" font-size="20">${esc(T.footer)}</text>
 </svg>`;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      async function renderPosterCanvas() {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1350;
+        const ctx = canvas.getContext("2d");
+
+        const accent = ACCENTS[accentEl.value] || ACCENTS.amber;
+        const hoursNum = String(Math.round(Math.max(0, state.totalMinutes) / 60));
+        const genres = (state.topGenres || []).slice(0, 4).join(" · ") || T.defaultGenres;
+        const rating =
+          state.averageRating !== null ? Number(state.averageRating).toFixed(1) + " / 10" : "—";
+        const rangeLabel = getRangeLabel();
+        const headerMeta = rangeLabel
+          ? `ORYVEN WRAPPED ${state.year} · ${rangeLabel}`
+          : `ORYVEN WRAPPED ${state.year}`;
+
+        const displayFont = '"Instrument Serif", Georgia, serif';
+        const sansFont = '"Plus Jakarta Sans", "DM Sans", system-ui, sans-serif';
+        const monoFont = '"JetBrains Mono", ui-monospace, monospace';
+
+        // Outer obsidian poster
+        drawRoundedRect(ctx, 0, 0, 1080, 1350, 44);
+        ctx.fillStyle = "#0b0a09";
+        ctx.fill();
+
+        // Inner hairline frame
+        drawRoundedRect(ctx, 28, 28, 1024, 1294, 28);
+        ctx.strokeStyle = "rgba(242, 237, 228, 0.12)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Oryven orbital mark top-right
+        ctx.save();
+        ctx.translate(918, 76);
+        drawRoundedRect(ctx, 0, 0, 78, 78, 18);
+        ctx.fillStyle = "#131210";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(242, 237, 228, 0.14)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(39, 39, 21, 0, Math.PI * 2);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4.2;
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(39, 39);
+        ctx.rotate((-24 * Math.PI) / 180);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 28, 10, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(242, 237, 228, 0.72)";
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(39, 39, 6, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.fill();
+        ctx.restore();
+
+        // Header
+        ctx.fillStyle = accent;
+        ctx.font = `600 22px ${monoFont}`;
+        ctx.fillText(headerMeta, 84, 114);
+
+        ctx.fillStyle = "#f2ede4";
+        ctx.font = `400 96px ${displayFont}`;
+        ctx.fillText(`@${state.username}`, 84, 218);
+
+        ctx.fillStyle = "#a8a093";
+        ctx.font = `400 28px ${sansFont}`;
+        ctx.fillText(T.posterSubtitle, 84, 274);
+
+        // Dividers
+        const line = (x1, y1, x2, y2, alpha) => {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.strokeStyle = `rgba(242, 237, 228, ${alpha})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        };
+
+        line(84, 324, 996, 324, 0.12);
+
+        // Watch time
+        ctx.fillStyle = "#787166";
+        ctx.font = `600 21px ${monoFont}`;
+        ctx.fillText(T.totalWatchTime, 84, 390);
+
+        ctx.fillStyle = "#f2ede4";
+        ctx.font = `400 168px ${displayFont}`;
+        ctx.fillText(hoursNum, 84, 534);
+        const numWidth = ctx.measureText(hoursNum).width;
+        ctx.fillStyle = accent;
+        ctx.font = `italic 400 112px ${displayFont}`;
+        ctx.fillText("h", 84 + numWidth + 6, 534);
+
+        // 2x2 ruled grid
+        line(84, 596, 996, 596, 0.12);
+        line(540, 596, 540, 1020, 0.1);
+        line(84, 808, 996, 808, 0.1);
+        line(84, 1020, 996, 1020, 0.12);
+
+        ctx.fillStyle = "#787166";
+        ctx.font = `600 20px ${monoFont}`;
+        ctx.fillText(T.moviesWatched, 84, 654);
+        ctx.fillText(T.episodesWatched, 580, 654);
+        ctx.fillText(T.longestStreak, 84, 866);
+        ctx.fillText(T.averageRating, 580, 866);
+
+        ctx.fillStyle = "#f2ede4";
+        ctx.font = `400 94px ${displayFont}`;
+        ctx.fillText(String(state.moviesWatched), 84, 758);
+        ctx.fillText(String(state.episodesWatched), 580, 758);
+
+        ctx.fillStyle = accent;
+        ctx.font = `400 92px ${displayFont}`;
+        ctx.fillText(`${state.longestStreakDays}${T.daySuffix}`, 84, 970);
+
+        ctx.fillStyle = "#f2ede4";
+        ctx.font = `400 88px ${displayFont}`;
+        ctx.fillText(rating, 580, 970);
+
+        // Top genres box
+        drawRoundedRect(ctx, 84, 1064, 912, 126, 18);
+        ctx.fillStyle = "#131210";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(242, 237, 228, 0.1)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#787166";
+        ctx.font = `600 19px ${monoFont}`;
+        ctx.fillText(T.topGenres, 122, 1112);
+
+        ctx.fillStyle = "#f2ede4";
+        ctx.font = `600 30px ${sansFont}`;
+        ctx.fillText(genres, 122, 1162);
+
+        // Footer
+        ctx.fillStyle = "#787166";
+        ctx.font = `500 20px ${monoFont}`;
+        ctx.fillText(T.footer, 84, 1266);
+
+        return canvas;
       }
 
       function render() {
@@ -115,7 +475,9 @@
         try {
           const [meRes, statsRes] = await Promise.all([
             fetch("/api/v1/auth/me", { credentials: "include" }),
-            fetch("/api/v1/statistics?range=" + encodeURIComponent(rangeEl.value), { credentials: "include" }),
+            fetch("/api/v1/statistics?range=" + encodeURIComponent(rangeEl.value), {
+              credentials: "include",
+            }),
           ]);
           const me = meRes.ok ? await meRes.json() : null;
           const stats = statsRes.ok ? await statsRes.json() : null;
@@ -165,39 +527,26 @@
         a.download = `oryven-wrapped-${state.year}.svg`;
         a.click();
         URL.revokeObjectURL(url);
-        statusEl.textContent = "SVG downloaded!";
+        statusEl.textContent = T.svgDone;
       });
 
-      document.getElementById("downloadPng").addEventListener("click", () => {
-        const img = new Image();
-        const svgBlob = new Blob([currentSvg], { type: "image/svg+xml;charset=utf-8" });
-        const url = URL.createObjectURL(svgBlob);
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = 1080;
-          canvas.height = 1350;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0);
-          URL.revokeObjectURL(url);
-          canvas.toBlob((pngBlob) => {
-            if (!pngBlob) return;
-            const pngUrl = URL.createObjectURL(pngBlob);
-            const a = document.createElement("a");
-            a.href = pngUrl;
-            a.download = `oryven-wrapped-${state.year}.png`;
-            a.click();
-            URL.revokeObjectURL(pngUrl);
-            statusEl.textContent = "PNG poster downloaded!";
-          }, "image/png");
-        };
-        img.src = url;
+      document.getElementById("downloadPng").addEventListener("click", async () => {
+        const canvas = await renderPosterCanvas();
+        canvas.toBlob((pngBlob) => {
+          if (!pngBlob) return;
+          const pngUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement("a");
+          a.href = pngUrl;
+          a.download = `oryven-wrapped-${state.year}.png`;
+          a.click();
+          URL.revokeObjectURL(pngUrl);
+          statusEl.textContent = T.pngDone;
+        }, "image/png");
       });
 
       rangeEl.addEventListener("change", loadStats);
       accentEl.addEventListener("change", render);
       loadStats();
     </script>
-  <script>const L=new URLSearchParams(location.search).get("locale")==="it"?"it":"en";if(L==="it"){const M={"Oryven Wrapped":"Oryven Wrapped","Time Range":"Periodo","Last 365 days":"Ultimi 365 giorni","Last 90 days":"Ultimi 90 giorni","Last 30 days":"Ultimi 30 giorni","Accent Palette":"Palette","Cobalt Blue":"Blu cobalto","Cinema Gold":"Oro cinema","Crimson":"Cremisi","Emerald":"Smeraldo","Download PNG Poster":"Scarica poster PNG","Download SVG Vector":"Scarica SVG","Generate a shareable year-in-review poster card from your Oryven statistics.":"Genera un poster condivisibile del tuo anno da Oryven."};document.querySelectorAll("h1,p,label,option,button").forEach(e=>{const k=e.textContent.trim();if(M[k])e.textContent=M[k]})}</script></body>
+  </body>
 </html>
-
-
