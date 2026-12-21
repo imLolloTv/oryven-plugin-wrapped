@@ -519,14 +519,22 @@
         }
       }
 
-      document.getElementById("downloadSvg").addEventListener("click", () => {
-        const blob = new Blob([currentSvg], { type: "image/svg+xml;charset=utf-8" });
+      function triggerDownload(blob, filename) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `oryven-wrapped-${state.year}.svg`;
+        a.download = filename;
+        a.style.display = "none";
+        document.body.appendChild(a);
         a.click();
-        URL.revokeObjectURL(url);
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      document.getElementById("downloadSvg").addEventListener("click", () => {
+        if (!currentSvg) render();
+        const blob = new Blob([currentSvg], { type: "image/svg+xml;charset=utf-8" });
+        triggerDownload(blob, `oryven-wrapped-${state.year}.svg`);
         statusEl.textContent = T.svgDone;
       });
 
@@ -534,12 +542,7 @@
         const canvas = await renderPosterCanvas();
         canvas.toBlob((pngBlob) => {
           if (!pngBlob) return;
-          const pngUrl = URL.createObjectURL(pngBlob);
-          const a = document.createElement("a");
-          a.href = pngUrl;
-          a.download = `oryven-wrapped-${state.year}.png`;
-          a.click();
-          URL.revokeObjectURL(pngUrl);
+          triggerDownload(pngBlob, `oryven-wrapped-${state.year}.png`);
           statusEl.textContent = T.pngDone;
         }, "image/png");
       });
